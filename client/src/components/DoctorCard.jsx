@@ -1,52 +1,96 @@
-import React from 'react';
+import React from "react";
+
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "https://health.dovail.com/api";
+
+const getDoctorImage = (doctor) => {
+  const image = doctor.doctor_img || doctor.image || doctor.img || doctor.photo;
+
+  if (!image) return null;
+  if (image.startsWith("http")) return image;
+
+  return `${API_BASE_URL.replace("/api", "")}${image}`;
+};
+
+const getInitials = (name = "Doctor") =>
+  name
+    .split(" ")
+    .map((word) => word[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
 
 export default function DoctorCard({ doctor, onBookDoctor }) {
-  // 1. Try checking for 'doctor_img', 'image', or 'img' depending on your MySQL column name
-  const dbImage = doctor.doctor_img || doctor.image || doctor.img;
-  
-  // 2. Format the image source path cleanly
-  let profileImage;
-  if (dbImage) {
-    // If your DB already stores the full URL, use it. Otherwise, attach your backend host address.
-    profileImage = dbImage.startsWith('http') ? dbImage : `http://localhost:5000${dbImage}`;
-  } else {
-    // Elegant initials fallback if the row record is completely empty
-    profileImage = `https://ui-avatars.com/api/?name=${encodeURIComponent(doctor.name)}&background=0D8ABC&color=fff&size=128`;
-  }
+  const imageUrl = getDoctorImage(doctor);
 
   return (
-    <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition duration-200 flex flex-col justify-between">
-      <div>
-        {/* Profile Image Render Frame */}
-        <div className="w-16 h-16 mb-4 relative">
-          <img 
-            src={profileImage} 
-            alt={doctor.name}
-            className="w-full h-full rounded-full object-cover border-2 border-blue-100 shadow-sm"
+    <article className="group rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+      <div className="flex items-start gap-4">
+        {imageUrl ? (
+          <img
+            src={imageUrl}
+            alt={doctor.name || "Doctor"}
+            className="h-16 w-16 rounded-2xl border border-slate-200 object-cover"
             onError={(e) => {
-              // Graceful recovery if local file upload folder path breaks
-              e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(doctor.name)}&background=f0f5ff&color=3b82f6&size=128`;
+              e.currentTarget.style.display = "none";
             }}
           />
-          {/* Active indicator dot */}
-          <span className="absolute bottom-0 right-0 block h-3.5 w-3.5 rounded-full bg-emerald-500 border-2 border-white shadow-sm" />
-        </div>
+        ) : (
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-lg font-semibold text-blue-700">
+            {getInitials(doctor.name)}
+          </div>
+        )}
 
-        <h3 className="text-lg font-bold text-gray-900">{doctor.name}</h3>
-        <p className="text-sm text-gray-500 mt-0.5 capitalize">
-          {doctor.specialization || "Medical Practitioner"}
-        </p>
-        <p className="text-xs text-gray-400 mt-2 flex items-center gap-1">
-          📍 Live Tracking Active
-        </p>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h3 className="truncate text-base font-semibold text-slate-950">
+                {doctor.name || "Doctor"}
+              </h3>
+              <p className="mt-1 text-sm text-slate-500">
+                {doctor.specialization ||
+                  doctor.speciality ||
+                  doctor.department ||
+                  "Medical Practitioner"}
+              </p>
+            </div>
+
+            <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
+              Active
+            </span>
+          </div>
+
+          <div className="mt-4 grid gap-2 text-sm text-slate-600">
+            <div className="flex items-center justify-between">
+              <span>Experience</span>
+              <span className="font-medium text-slate-900">
+                {doctor.experience || "5+ yrs"}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between">
+              <span>Consultation</span>
+              <span className="font-medium text-slate-900">
+                {doctor.fees ? `₹${doctor.fees}` : "Available"}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between">
+              <span>Location</span>
+              <span className="max-w-[130px] truncate font-medium text-slate-900">
+                {doctor.location || doctor.hospital || "Nearby clinic"}
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <button
         onClick={() => onBookDoctor(doctor)}
-        className="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition duration-150 text-center shadow-sm"
+        className="mt-5 w-full rounded-2xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
       >
-        Book Appointment
+        Book appointment
       </button>
-    </div>
+    </article>
   );
 }
