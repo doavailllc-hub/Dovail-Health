@@ -1,165 +1,175 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
 export default function PricingPage({ onBack }) {
-  // State to toggle between Monthly and Annual packages
-  const [billingCycle, setBillingCycle] = useState('monthly'); // 'monthly' or 'annual'
+  const [billingCycle, setBillingCycle] = useState("monthly");
 
-  // Premium tiered plans data
   const plans = [
     {
-      id: 'essential',
-      name: 'Essential Care',
-      tagline: 'Perfect for individuals needing reliable, fast-track access.',
+      id: "essential",
+      name: "Essential Care",
+      tagline: "Simple healthcare support for individuals.",
       priceMonthly: 250,
-      priceAnnual: 199, // Discounted rate per month when paid annually
+      priceAnnual: 199,
       popular: false,
-      accentColor: 'border-gray-200 text-gray-900',
-      btnStyle: 'bg-gray-900 hover:bg-black text-white',
       perks: [
-        '1 Free Tele-consultation per month',
-        '10% Discount on Labs & Scanning',
-        'Digital Token Token Queue tracking',
-        'Standard customer care pipeline'
-      ]
+        "1 tele-consultation per month",
+        "10% discount on labs and scans",
+        "Digital token queue tracking",
+        "Standard support access",
+      ],
     },
     {
-      id: 'professional',
-      name: 'Professional Health',
-      tagline: 'Our recommended plan for comprehensive family protection.',
+      id: "professional",
+      name: "Professional Health",
+      tagline: "Best for families who need regular care.",
       priceMonthly: 499,
       priceAnnual: 399,
       popular: true,
-      accentColor: 'border-blue-500 ring-2 ring-blue-600/20 bg-white',
-      btnStyle: 'bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-200',
       perks: [
-        'Unlimited Doctor Tele-consults',
-        '20% Discount on Labs & Scanning',
-        'Instant Priority Token Booking',
-        '1 Free At-Home Sample Collection / mo',
-        'Centralized Family Medical Files panel'
-      ]
+        "Unlimited tele-consultations",
+        "20% discount on labs and scans",
+        "Priority token booking",
+        "1 home sample collection per month",
+        "Family medical file access",
+      ],
     },
     {
-      id: 'elite',
-      name: 'Elite VIP',
-      tagline: 'Premium all-inclusive medical concierge for ultimate peace of mind.',
+      id: "elite",
+      name: "Elite Care",
+      tagline: "Premium health support with priority access.",
       priceMonthly: 999,
       priceAnnual: 799,
       popular: false,
-      accentColor: 'border-gray-900 bg-gray-900 text-white',
-      btnStyle: 'bg-white hover:bg-gray-100 text-gray-900 font-extrabold',
       perks: [
-        'Unlimited Doctor Tele-consults & Callouts',
-        '40% Fixed Discount on Labs & Scans',
-        'Zero Waiting Room Guarantee (VIP Queue)',
-        'Unlimited Free Home Sample Pickups',
-        'Dedicated 24/7 Medical Care Manager'
-      ]
-    }
+        "Unlimited tele-consultations",
+        "40% discount on labs and scans",
+        "VIP queue priority",
+        "Unlimited home sample pickups",
+        "Dedicated care manager",
+      ],
+    },
   ];
 
   return (
-    <div className="min-h-screen bg-[#f4f6fb] pb-24">
-      {/* Header Container */}
-      <div className="max-w-6xl mx-auto px-6 pt-12 text-center">
-        <button 
-          onClick={onBack} 
-          className="text-sm text-blue-600 hover:underline mb-6 inline-flex items-center gap-1 font-semibold"
-        >
-          ← Back to Dashboard
-        </button>
-        
-        <h1 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight">
-          Simple, Transparent Plans
-        </h1>
-        <p className="text-gray-500 mt-3 text-base max-w-xl mx-auto">
-          Skip the billing lines and unlock deep diagnostic savings. Choose the tier that matches your family's healthcare routine.
-        </p>
-
-        {/* 🔄 Professional Billing Cycle Toggle Switch */}
-        <div className="flex items-center justify-center gap-3 mt-8">
-          <span className={`text-sm font-bold ${billingCycle === 'monthly' ? 'text-gray-900' : 'text-gray-400'}`}>
-            Monthly
-          </span>
-          <button 
-            onClick={() => setBillingCycle(billingCycle === 'monthly' ? 'annual' : 'monthly')}
-            className="w-14 h-8 bg-white border border-gray-200 rounded-full p-1 relative transition duration-200 focus:outline-none shadow-inner"
+    <div className="min-h-screen bg-[#f8fafc]">
+      <section className="border-b border-slate-200 bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-12 text-center sm:px-6">
+          <button
+            onClick={onBack}
+            className="mb-8 rounded-full border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
           >
-            <div 
-              className={`w-6 h-6 bg-blue-600 rounded-full transition duration-200 transform ${
-                billingCycle === 'annual' ? 'translate-x-6' : 'translate-x-0'
-              }`}
-            />
+            ← Back
           </button>
-          <div className="flex items-center gap-1.5">
-            <span className={`text-sm font-bold ${billingCycle === 'annual' ? 'text-gray-900' : 'text-gray-400'}`}>
-              Yearly Billing
-            </span>
-            <span className="text-[10px] bg-emerald-100 text-emerald-800 font-black px-2 py-0.5 rounded-full uppercase tracking-wider">
-              Save 20%
-            </span>
+
+          <div className="mx-auto max-w-3xl">
+            <div className="mb-4 inline-flex rounded-full bg-blue-50 px-4 py-2 text-sm font-medium text-blue-700">
+              Dovail Membership
+            </div>
+
+            <h1 className="text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
+              Simple plans for better healthcare.
+            </h1>
+
+            <p className="mt-5 text-base leading-8 text-slate-600">
+              Choose a membership plan for faster booking, care support, and
+              savings on consultations, labs, and scans.
+            </p>
+
+            <div className="mt-8 inline-flex rounded-full border border-slate-200 bg-slate-50 p-1">
+              <button
+                onClick={() => setBillingCycle("monthly")}
+                className={`rounded-full px-5 py-2 text-sm font-medium transition ${
+                  billingCycle === "monthly"
+                    ? "bg-white text-slate-950 shadow-sm"
+                    : "text-slate-500 hover:text-slate-900"
+                }`}
+              >
+                Monthly
+              </button>
+
+              <button
+                onClick={() => setBillingCycle("annual")}
+                className={`rounded-full px-5 py-2 text-sm font-medium transition ${
+                  billingCycle === "annual"
+                    ? "bg-white text-slate-950 shadow-sm"
+                    : "text-slate-500 hover:text-slate-900"
+                }`}
+              >
+                Yearly
+              </button>
+            </div>
+
+            <div className="mt-3 text-sm font-medium text-emerald-700">
+              Save up to 20% with yearly billing
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Pricing Matrix Layout Grid */}
-      <main className="max-w-6xl mx-auto px-6 mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+      <main className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-4 py-12 sm:px-6 lg:grid-cols-3">
         {plans.map((plan) => {
-          const currentPrice = billingCycle === 'monthly' ? plan.priceMonthly : plan.priceAnnual;
-          
+          const price =
+            billingCycle === "monthly" ? plan.priceMonthly : plan.priceAnnual;
+
           return (
-            <div 
+            <article
               key={plan.id}
-              className={`border rounded-3xl p-8 flex flex-col justify-between relative transition duration-200 hover:shadow-lg ${plan.accentColor}`}
+              className={`relative rounded-3xl border bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${
+                plan.popular ? "border-blue-500 ring-4 ring-blue-50" : "border-slate-200"
+              }`}
             >
-              {/* Popular Badge Overlay */}
               {plan.popular && (
-                <span className="absolute -top-3.5 left-1/2 transform -translate-x-1/2 bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest px-4 py-1 rounded-full shadow-md">
-                  Most Popular Choice
-                </span>
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-blue-600 px-4 py-1.5 text-xs font-semibold text-white">
+                  Most popular
+                </div>
               )}
 
               <div>
-                {/* Plan Header */}
-                <h3 className="text-xl font-black tracking-tight">{plan.name}</h3>
-                <p className={`text-xs mt-2 font-medium leading-relaxed ${plan.id === 'elite' ? 'text-gray-300' : 'text-gray-400'}`}>
+                <h3 className="text-xl font-semibold text-slate-950">
+                  {plan.name}
+                </h3>
+
+                <p className="mt-2 min-h-12 text-sm leading-6 text-slate-500">
                   {plan.tagline}
                 </p>
 
-                {/* Pricing Core Segment */}
-                <div className="mt-6 flex items-baseline gap-1 border-b border-gray-100 pb-6">
-                  <span className="text-5xl font-black tracking-tight">₹{currentPrice}</span>
-                  <span className={`text-sm font-semibold ${plan.id === 'elite' ? 'text-gray-300' : 'text-gray-400'}`}>
-                    / month
-                  </span>
+                <div className="mt-6 border-b border-slate-100 pb-6">
+                  <div className="flex items-end gap-1">
+                    <span className="text-4xl font-semibold tracking-tight text-slate-950">
+                      ₹{price}
+                    </span>
+                    <span className="pb-1 text-sm text-slate-500">/ month</span>
+                  </div>
+
+                  {billingCycle === "annual" && (
+                    <p className="mt-2 text-sm text-emerald-700">
+                      Billed yearly
+                    </p>
+                  )}
                 </div>
 
-                {/* Features Checklist */}
-                <ul className="mt-8 space-y-4">
-                  {plan.perks.map((perk, idx) => (
-                    <li key={idx} className="flex items-start gap-3 text-sm font-medium">
-                      <span className="text-blue-500 font-bold flex-shrink-0">✓</span>
-                      <span className={plan.id === 'elite' ? 'text-gray-100' : 'text-gray-700'}>{perk}</span>
+                <ul className="mt-6 space-y-4">
+                  {plan.perks.map((perk) => (
+                    <li key={perk} className="flex gap-3 text-sm text-slate-700">
+                      <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-bold text-blue-700">
+                        ✓
+                      </span>
+                      <span>{perk}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {/* Get Now Conversion Action Button */}
-              <button
-                onClick={() => alert(`Redirecting to live payment gateway for ${plan.name} (${billingCycle} subscription bundle)...`)}
-                className={`w-full mt-10 py-3.5 px-4 rounded-xl font-bold text-sm tracking-wide text-center transition ${plan.btnStyle}`}
-              >
-                Get Started Now
+              <button className="mt-8 w-full rounded-2xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700">
+                Choose plan
               </button>
-            </div>
+            </article>
           );
         })}
       </main>
 
-      {/* Trust Guarantee Sticky Subtext */}
-      <div className="text-center mt-12 text-xs text-gray-400 font-medium">
-        🔒 Encrypted, safe checkout. Cancel, upgrade, or downgrade your active parameters anytime right from your Profile panel.
+      <div className="mx-auto max-w-7xl px-4 pb-12 text-center text-sm text-slate-500 sm:px-6">
+        Secure checkout. You can upgrade, downgrade, or cancel anytime.
       </div>
     </div>
   );
